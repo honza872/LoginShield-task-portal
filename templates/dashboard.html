@@ -1,1 +1,55 @@
-{% extends 'base.html' %}{% block body %}<section class="hero"><div><p class="eyebrow">Your workspace</p><h1>Your tasks</h1><p>Keep track of what matters, {{ g.user['username'] }}.</p></div><div class="hero-count"><strong>{{ tasks|length }}</strong><span>{% if tasks|length == 1 %}task{% else %}tasks{% endif %}</span></div></section><div class="section-head"><div><h2>Task list</h2><p>Everything you have saved in one place.</p></div><a class="button" href="/tasks/new"><span aria-hidden="true">＋</span> New task</a></div><div class="card"><ul class="task-list">{% for t in tasks %}<li class="task-row"><span class="task-icon" aria-hidden="true">✓</span><div class="task-content"><div class="task-title">{{ t['title'] }}</div><span class="tag">{{ t['category'] }}</span></div><form method="post" action="/tasks/{{ t['id'] }}/delete"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="delete" aria-label="Delete {{ t['title'] }}">Delete</button></form></li>{% else %}<li class="empty">No tasks yet. Add one to get started.</li>{% endfor %}</ul></div><form class="logout" method="post" action="/logout"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="secondary">Log out</button></form>{% endblock %}}
+
+{% extends 'base.html' %}
+{% block body %}
+
+<section class="hero">
+    <div>
+        <p class="eyebrow">Your workspace</p>
+        <h1>Your tasks</h1>
+        <p>Welcome, {{ g.user['username'] }}. Manage your personal tasks securely.</p>
+    </div>
+
+    <div class="hero-count">
+        <strong>{{ tasks|length }}</strong>
+        <span>{% if tasks|length == 1 %}task{% else %}tasks{% endif %}</span>
+    </div>
+</section>
+
+<div class="section-head">
+    <div>
+        <h2>Task list</h2>
+        <p>Create, view and manage your personal tasks.</p>
+    </div>
+    <a class="button" href="/tasks/new">
+        <span aria-hidden="true">+</span> New task
+    </a>
+</div>
+
+<div class="card">
+    <ul class="task-list">
+        {% for t in tasks %}
+        <li class="task-row">
+            <span class="task-icon" aria-hidden="true">&#10003;</span>
+
+            <div class="task-content">
+                <div class="task-title">{{ t['title'] }}</div>
+                <span class="tag">{{ t['category'] }}</span>
+            </div>
+
+            <form method="post" action="/tasks/{{ t['id'] }}/delete">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <button type="submit" class="delete" aria-label="Delete {{ t['title'] }}">Delete</button>
+            </form>
+        </li>
+        {% else %}
+        <li class="empty">No tasks yet. Select New task to create your first task.</li>
+        {% endfor %}
+    </ul>
+</div>
+
+<form class="logout" method="post" action="/logout">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <button type="submit" class="secondary">Log out</button>
+</form>
+
+{% endblock %}

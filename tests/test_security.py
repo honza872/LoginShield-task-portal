@@ -116,3 +116,13 @@ def test_https_cookie_and_shared_error_page(app):
     assert method_error.status_code == 405 and not_found.status_code == 404
     assert method_error.data == not_found.data
     assert 'POST' in method_error.headers.get('Allow', '')
+def test_logout_without_csrf_token_is_blocked(app):
+    client = app.test_client()
+    login(client)
+
+    app.config['CSRF_ENABLED'] = True
+
+    response = client.post('/logout')
+
+    assert response.status_code == 400
+    assert client.get('/dashboard').status_code == 200

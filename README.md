@@ -30,3 +30,10 @@ The three before/after demos use RBAC_ENABLED, CSRF_ENABLED and LIMIT_ENABLED in
 Run `python -m pytest -v tests/test_security.py` to show the paired False and True cases. The Flask test client sends the same request with each defence off and on: student admin request 200/403; tokenless task POST 302 with task created/400 with task absent; and a sixth bad login POST within 60 seconds 200/429. With the limiter enabled, SQLite stores the first five login POST timestamps per `remote_addr`, including successful attempts. A fresh session from the same address is still limited; a new attempt is allowed when an older timestamp expires. This local demo is not production-grade: shared addresses share a limit, changing IPs can evade it, and proxy configuration and distributed deployment need separate design and monitoring.
 
 CSP and frame headers are extra controls. Their test checks header presence only; it does not demonstrate an attack executing in a browser.
+## Troubleshooting
+
+- If Python dependencies are missing, run `python -m pip install -r requirements.txt`.
+- If the application cannot start because of missing environment variables, check `.env.example` and configure the required local values.
+- If a security test fails, run `python -m pytest -v tests/test_security.py` to identify the failing test.
+- Never commit real environment secrets or local database files to GitHub.
+
