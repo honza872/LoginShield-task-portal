@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: loginshield-task
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: loginshield-task
+  template:
+    metadata:
+      labels:
+        app: loginshield-task
+    spec:
+      containers:
+        - name: loginshield-task
+          image: myapp:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+          envFrom:
+            - secretRef:
+                name: loginshield-task-secret
