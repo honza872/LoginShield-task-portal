@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block body %}<p class="eyebrow">Administration</p><h1 class="page-title">Demo accounts</h1><p class="muted">Accounts and their roles.</p><div class="card"><ul class="account-list">{% for u in users %}<li class="account-row"><strong>{{ u['username'] }}</strong><span class="tag">{{ u['role'] }}</span></li>{% endfor %}</ul></div>{% endblock %}}
